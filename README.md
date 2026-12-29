@@ -20,7 +20,7 @@
 | [4 审核](references/04-审核.md) | 能量化的机器查，好不好看你来看 | 1080 审片，定稿 |
 | [5 复盘和沉淀](references/05-复盘和沉淀.md) | 列返工、找原因、放回去，把满意的存成风格包 | 留什么，删什么 |
 
-[看流程图](guide/流程图.html) · [本期视频的逐字稿](guide/逐字稿.md) · [总说明书](SKILL.md)
+[看流程图](guide/流程图.html)（[下载后看](#这几个网页要下载后看)） · [本期视频的逐字稿](guide/逐字稿.md) · [总说明书](SKILL.md)
 
 **最该读的一份：[怎么动才不像 PPT](references/怎么动才不像PPT.md)。** 怎么从一句话想出动作，怎么换场，怎么动得像真的。
 
@@ -40,9 +40,10 @@
 
 ## 做你自己的第一条
 
-1. **装好它**　在 Mac 上完整解压到新文件夹，双击「一键安装.command」，再重启 Claude Code 或 Codex。需要 Node.js 18 以上、FFmpeg、Chrome，检查脚本还要 Python 3.9 以上。安装器不会替你下载这些。其他情况看[安装说明](setup/安装说明.md)。
-2. **放好素材**　新建一个文件夹。**最少放 SRT 字幕和口播稿。** 有口播视频、录屏截图、背景音乐，也一起放进去。
-3. **发给 AI**
+1. **下载**　在这个页面往上翻，点文件列表右上角绿色的 **Code** 按钮，再点 **Download ZIP**，或者[点这里直接下载](https://github.com/jeszhou/zhiou-motion-sop/archive/refs/heads/main.zip)。下载完双击解压，会得到 `zhiou-motion-sop-main` 文件夹，把它放到你找得到的地方。
+2. **装好它**　在 Mac 上打开解压出来的文件夹，双击「一键安装.command」，再重启 Claude Code 或 Codex。如果系统拦住不让打开，就在这个文件夹里打开终端，运行 `node setup/install.mjs`，效果一样。需要 Node.js 18 以上、FFmpeg、Chrome，检查脚本还要 Python 3.9 以上。安装器不会替你下载这些。其他情况看[安装说明](setup/安装说明.md)。
+3. **放好素材**　新建一个文件夹。**最少放 SRT 字幕和口播稿。** 有口播视频、录屏截图、背景音乐，也一起放进去。
+4. **发给 AI**
 
 > 用 zhiou-motion 帮我做这期视频的动效包装。素材在【文件夹路径】，里面有 SRT 和口播稿。先读说明书，从定方向开始，一次问我一件事。没有我点头，不要进入下一步。缺的素材标占位，不要自己编。
 
@@ -61,6 +62,20 @@ node engine/film.mjs 你的排片表.json --out 成片.mp4
 node engine/film.mjs examples/三十秒示例/排片表.json --out 试跑.mp4
 python3 -B scripts/preflight.py 试跑.mp4 --srt examples/三十秒示例/字幕.srt --expect 1920x1080 --silent
 ```
+
+## 这几个网页要下载后看
+
+在 GitHub 上点开它们，只会看到代码。先按上面的方法下载、解压，再到文件夹里双击，用浏览器打开。
+
+| 网页 | 在文件夹的哪里 | 看什么 |
+|---|---|---|
+| 流程图 | `guide/流程图.html` | 五个流程一张图 |
+| 案例 | `case/案例.html` | 一段动画从想法到成片，带视频 |
+| 流程图动画 | `case/流程图动画/流程图动画.html` | 会动的源码，空格暂停，能拖动 |
+| 角窗示例 | `examples/试跑.html` | 拖动看口播缩到角上 |
+| 换题练习 | `exercise/换题.html` | 换成自己的题目和图片，导出 6 秒视频 |
+
+其他说明文字在 GitHub 上直接就能看。
 
 ## 里面还有什么
 
