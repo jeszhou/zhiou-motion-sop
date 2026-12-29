@@ -21,8 +21,8 @@
 ## 怎么存
 
 ```sh
-python3 -B scripts/gallery.py 成片.mp4 12.5 --library 我的审美库/gallery --tag keep --note "原话"
-python3 -B scripts/gallery.py 成片.mp4 20 --library 我的审美库/gallery --tag change --note "原话"
+python3 -B scripts/gallery.py 成片.mp4 12.5 --library ~/zhiou-library/gallery --tag keep --note "原话"
+python3 -B scripts/gallery.py 成片.mp4 20 --library ~/zhiou-library/gallery --tag change --note "原话"
 ```
 
 `keep` 是喜欢，`change` 是不喜欢。打开那个文件夹里的 `index.html` 就能翻看。

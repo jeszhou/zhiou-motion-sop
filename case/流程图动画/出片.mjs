@@ -5,7 +5,7 @@ import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {accessSync, constants, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
 import {homedir, tmpdir} from 'node:os';
-import {delimiter, join, resolve} from 'node:path';
+import {delimiter, dirname, join, resolve} from 'node:path';
 
 const SUB = 8;            // 动得快的帧连拍 8 张取平均，做出很轻的拖影，跨度只有 1/240 秒，再长会晕
 const fail = t => { throw Error(t); };
@@ -58,6 +58,7 @@ async function main() {
       return console.log('静帧在 ' + target);
     }
     const total = await run('FRAMES');
+    mkdirSync(dirname(target), {recursive: true});
     ff = spawn('ffmpeg', ['-v', 'error', '-nostdin', '-n', '-f', 'image2pipe', '-framerate', String(30 * SUB), '-c:v', 'mjpeg', '-i', 'pipe:0', '-an',
       '-vf', `tmix=frames=${SUB},select='eq(mod(n,${SUB}),${SUB - 1})',setpts=N/30/TB,scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv`,
       '-r', '30', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-map_metadata', '-1', '-movflags', '+faststart', target], {stdio: ['pipe', 'ignore', 'inherit']});
