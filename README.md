@@ -17,6 +17,10 @@
 
 它不是一键出片的工具。你要参与选风格、对画面和审片。换来的是片子越做越像你，流程越用越懂你。
 
+![流程图动画：五个流程连成一个圈，转出一叠叠作品](guide/动效预览.gif)
+
+这是包里那段[流程图动画](case/流程图动画/流程图动画.mp4)的后半截，源码也在，可以拿去改。
+
 ## 五个流程
 
 | | 做什么 | 你在哪里拍板 |
@@ -47,10 +51,17 @@
 
 ## 做你自己的第一条
 
-1. **下载**　在这个页面往上翻，点文件列表右上角绿色的 **Code** 按钮，再点 **Download ZIP**，或者[点这里直接下载](https://github.com/jeszhou/zhiou-motion-sop/archive/refs/heads/main.zip)。下载完双击解压，会得到 `zhiou-motion-sop-main` 文件夹，把它放到你找得到的地方。
-2. **装好它**　在 Mac 上打开解压出来的文件夹，双击「一键安装.command」，再重启 Claude Code 或 Codex。如果系统拦住不让打开，就在这个文件夹里打开终端，运行 `node setup/install.mjs`，效果一样。需要 Node.js 18 以上、FFmpeg、Chrome，检查脚本还要 Python 3.9 以上。安装器不会替你下载这些。其他情况看[安装说明](setup/安装说明.md)。
-3. **放好素材**　新建一个文件夹，放哪都行，开工时 AI 会替你归位。**最少放 SRT 字幕和口播稿。** 有口播视频、录屏截图、背景音乐，也一起放进去。
-4. **发给 AI**
+1. **装好它**　最省事的办法，是把下面这段发给 Claude Code 或 Codex，让 AI 帮你装：
+
+   ```text
+   帮我安装这个技能：https://github.com/jeszhou/zhiou-motion-sop
+   把整个仓库下载到一个新文件夹，不要改里面的文件，然后在那个文件夹里运行 node setup/install.mjs。
+   再帮我看看 Node.js 18、FFmpeg、Chrome、Python 3.9 有没有装好，缺哪个先告诉我，我同意了再装。
+   ```
+
+   装完重启 Claude Code 或 Codex。想自己动手装，看[下一节](#自己动手装)。
+2. **放好素材**　新建一个文件夹，放哪都行，开工时 AI 会替你归位。**最少放 SRT 字幕和口播稿。** 有口播视频、录屏截图、背景音乐，也一起放进去。
+3. **发给 AI**
 
 > 用 zhiou-motion 帮我做这期视频的动效包装。素材在【文件夹路径】，里面有 SRT 和口播稿。先读说明书，从定方向开始，一次问我一件事。没有我点头，不要进入下一步。缺的素材标占位，不要自己编。
 
@@ -70,6 +81,11 @@ node engine/film.mjs examples/三十秒示例/排片表.json --out 试跑.mp4
 python3 -B scripts/preflight.py 试跑.mp4 --srt examples/三十秒示例/字幕.srt --expect 1920x1080 --silent
 ```
 
+## 自己动手装
+
+1. **下载**　在这个页面往上翻，点文件列表右上角绿色的 **Code** 按钮，再点 **Download ZIP**，或者[点这里直接下载](https://github.com/jeszhou/zhiou-motion-sop/archive/refs/heads/main.zip)。下载完双击解压，会得到 `zhiou-motion-sop-main` 文件夹，把它放到你找得到的地方。
+2. **装好它**　在 Mac 上打开解压出来的文件夹，双击「一键安装.command」，再重启 Claude Code 或 Codex。如果系统拦住不让打开，就在这个文件夹里打开终端，运行 `node setup/install.mjs`，效果一样。需要 Node.js 18 以上、FFmpeg、Chrome，检查脚本还要 Python 3.9 以上。安装器不会替你下载这些。其他情况看[安装说明](setup/安装说明.md)。
+
 ## 做出来的东西放在哪
 
 第一次开工，AI 会问你能不能建一个总文件夹。以后每条片子都收在里面，不会散。
@@ -85,7 +101,7 @@ python3 -B scripts/preflight.py 试跑.mp4 --srt examples/三十秒示例/字幕
 
 ## 这几个网页要下载后看
 
-在 GitHub 上点开它们，只会看到代码。先按上面的方法下载、解压，再到文件夹里双击，用浏览器打开。
+在 GitHub 上点开它们，只会看到代码。先[下载、解压](#自己动手装)，再到文件夹里双击，用浏览器打开。
 
 | 网页 | 在文件夹的哪里 | 看什么 |
 |---|---|---|
