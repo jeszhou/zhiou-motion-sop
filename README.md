@@ -1,11 +1,11 @@
 ![口播视频动效：五个流程，从字幕到成片。全网同名一页枝鸥](guide/头图.jpg)
 
-**找到我**　全网同名 **一页枝鸥**，用对应的 App 扫码，或者搜号码。
+**找到我**　全网同名 **一页枝鸥**，点图进主页，用对应的 App 扫码，或者搜号码，都能找到。
 
 <table>
   <tr>
-    <td align="center"><img src="guide/二维码-抖音.png" width="140" alt="抖音二维码"><br><sub>抖音号 67790100407</sub></td>
-    <td align="center"><img src="guide/二维码-小红书.png" width="140" alt="小红书二维码"><br><sub>小红书号 27401290504</sub></td>
+    <td align="center"><a href="https://www.douyin.com/user/MS4wLjABAAAAAaOtw4WhYK79PV6-I0d8oh4qNM5sk2omlrdRT4v4RApSqvhFpsR1-shsA_aHyDAR"><img src="guide/二维码-抖音.png" width="140" alt="抖音二维码"></a><br><sub><a href="https://www.douyin.com/user/MS4wLjABAAAAAaOtw4WhYK79PV6-I0d8oh4qNM5sk2omlrdRT4v4RApSqvhFpsR1-shsA_aHyDAR">抖音号 67790100407</a></sub></td>
+    <td align="center"><a href="https://www.xiaohongshu.com/user/profile/69004939000000003702bf0b"><img src="guide/二维码-小红书.png" width="140" alt="小红书二维码"></a><br><sub><a href="https://www.xiaohongshu.com/user/profile/69004939000000003702bf0b">小红书号 27401290504</a></sub></td>
   </tr>
 </table>
 
