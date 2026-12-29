@@ -1,6 +1,13 @@
 ![口播视频动效：五个流程，从字幕到成片。全网同名一页枝鸥](guide/头图.jpg)
 
-**找到我**　全网同名 **一页枝鸥** · 抖音号 `67790100407` · 小红书号 `27401290504`
+**找到我**　全网同名 **一页枝鸥**，用对应的 App 扫码，或者搜号码。
+
+<table>
+  <tr>
+    <td align="center"><img src="guide/二维码-抖音.png" width="140" alt="抖音二维码"><br><sub>抖音号 67790100407</sub></td>
+    <td align="center"><img src="guide/二维码-小红书.png" width="140" alt="小红书二维码"><br><sub>小红书号 27401290504</sub></td>
+  </tr>
+</table>
 
 # 枝鸥动效 · zhiou-motion-sop
 
