@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>试跑 · 口播缩到角上</title>
+<link rel="stylesheet" href="../guide/paper.css"><style>
+.stage{padding:0;overflow:hidden;margin-top:20px;max-width:max(650px,calc((100vh - 370px)*1.7778));margin-inline:auto}
+canvas{display:block;width:100%;aspect-ratio:16/9}
+.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 18px;border-top:2px solid var(--ink);background:var(--soft)}
+input{min-width:80px;flex:1;accent-color:var(--ink)}
+output{font:15px/1.5 ui-monospace,monospace}
+#phase{font-size:14px;min-width:7em}
+@media(max-width:550px){.controls{gap:10px;padding:12px}#phase{display:none}.controls input{order:4;flex-basis:100%}}
+</style></head>
+<body><main><header><strong>枝鸥动效　／　试跑</strong><nav><a href="../guide/流程图.html">五个流程</a><a href="../README.md">安装说明</a></nav></header>
+<h1>口播缩到角上，录屏进来</h1>
+<div class="note"><b>看左边的人物窗。</b>第 2 秒，它让出主画面。拖动进度条可以看清两块画面怎样交接。<span class="pill">6 秒 · 无声</span></div>
+<div class="card stage">
+<canvas id="view" width="960" height="540" aria-label="灰色剪影从大窗缩到左下角，录屏示意区淡入"></canvas>
+<div class="controls"><button type="button" id="play">播放</button><button type="button" id="reset">回开头</button>
+<input aria-label="预览秒数" id="seek" type="range" min="0" max="6" value="0" step="0.01"><output id="time"></output><span id="phase"></span></div></div>
+<noscript>本机预览需要启用 JavaScript。也可以按 README 直接导出视频。</noscript>
+<h2><span class="num">01</span>把示意画面换成自己的</h2>
+<div class="grid"><section class="card"><span class="pill green">已备好</span><p>角窗动作、灰色人物和录屏占位。到包的根目录，用下面的命令导出无声 MP4。</p><code>node engine/render.mjs --out demo.mp4</code></section>
+<section class="card"><span class="pill purple">由你来定</span><p>在自己的字幕里找到开始演示的那句话，用它的起始秒数替换命令里的 2。两条视频都从第 0 秒开始读。</p><code>node engine/render.mjs --voice voice.mp4 --screen screen.mp4 --at 2 --duration 6 --out first.mp4</code></section></div>
+<footer>页面只预览灰块。命令行可带入本地口播和录屏，声音只取口播轨。<a href="../guide/工具说明.md">查看参数和检查方法</a></footer></main>
+<script src="../engine/koubo-to-corner/motion.js"></script>
+<script src="../engine/split-stage.js"></script>
+<script>
+const get = id => document.getElementById(id);
+const ctx = get('view').getContext('2d');
+const frame = ctx.createImageData(960,540);
+let start, animation = null, poster = true;
+function show(t) {
+  Stage.paint(Stage.scene(t),frame.data);
+  ctx.putImageData(frame,0,0);
+  get('seek').value = t;
+  get('time').value = t.toFixed(2) + ' / 6s';
+  get('phase').textContent = t<2 ? '① 口播主讲' : t<3 ? '② 换到录屏' : '③ 录屏主讲';
+}
+function pause() {
+  cancelAnimationFrame(animation);
+  animation = null;
+  get('play').textContent = '播放';
+}
+function tick(now) {
+  const t = Math.max(0, Math.min(6,(now-start)/1000));
+  show(t);
+  if (t>=6) pause();
+  else animation = requestAnimationFrame(tick);
+}
+get('play').onclick = () => {
+  if (animation!==null) return pause();
+  const t = poster ? 0 : Number(get('seek').value);
+  poster = false;
+  start = performance.now() - (t>=6 ? 0 : t)*1000;
+  get('play').textContent = '暂停';
+  animation = requestAnimationFrame(tick);
+};
+get('seek').oninput = e => {poster = false; pause(); show(Number(e.target.value));};
+get('reset').onclick = () => {poster = false; pause(); show(0);};
+show(1);
+</script>
+</body></html>

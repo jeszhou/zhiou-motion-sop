@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+:root{--paper:#FBF9F4;--ink:#2B2521;--soft:#f0e9dc;--accent:#D97757;--light:#FFD84D;--purple:#6B50AB;--green:#227959}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{width:min(1064px,100%);margin:auto;padding:38px 32px 70px}
+header,nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+header{padding-bottom:15px;border-bottom:2px solid}
+header strong{font-size:14px;letter-spacing:1.5px}
+h1,h2,h3{font-family:"Songti SC",STSong,serif;line-height:1.32}
+h1{font-size:clamp(30px,4vw,49px);margin:30px 0 15px}
+h2{font-size:25px;display:flex;align-items:center;gap:.6em;margin:32px 0 14px}
+h3{font-size:21px;margin:0 0 10px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{background:var(--light)}
+header a{font-size:14px}
+p{margin:8px 0}
+small{font-size:14px;color:#675b53}
+em{font-style:normal}
+mark{background:var(--light);color:var(--ink);padding:0 3px}
+.note,.card,button,.pill,.num{border:2px solid var(--ink);border-radius:12px}
+.card{padding:20px;background:white;box-shadow:5px 5px var(--ink)}
+.note{padding:15px 20px;background:var(--soft)}
+.num,.pill{display:inline-flex;align-items:center;justify-content:center;border-radius:7px;font:bold 14px/1.4 system-ui;padding:4px 9px;background:var(--light)}
+.num{color:var(--ink);background:var(--accent)}
+.green{background:#afe3cc}.purple{background:#dfd4fa}.orange{background:#f7bc9b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+button{font:inherit;background:white;color:var(--ink);padding:7px 14px;cursor:pointer;box-shadow:2px 2px var(--ink)}
+button:first-child{background:var(--light);font-weight:700}
+button:active{transform:translate(2px,2px);box-shadow:none}
+:focus-visible{outline:3px solid var(--purple);outline-offset:4px}
+code{display:block;margin:12px 0 0;font:14px/1.65 ui-monospace,monospace;overflow-wrap:anywhere;padding:12px;background:var(--soft);border-radius:6px}
+footer{margin-top:34px;padding-top:14px;border-top:2px solid var(--ink);font-size:14px}
+@media(max-width:690px){main{padding:20px 16px 42px}.grid{grid-template-columns:1fr}.card{padding:14px}h2{font-size:22px}}
+@media print{main{padding:0;width:100%}.card,.note{box-shadow:none;break-inside:avoid}body{font-size:12px;background:white}header nav,button{display:none}h1{font-size:26px}h2{font-size:19px}}

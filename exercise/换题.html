@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>换题练习 · 同一动作，两种内容</title>
+<link rel="stylesheet" href="../guide/paper.css"><style>
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-block:24px}
+figure{margin:0}figcaption{font-weight:650}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.work{display:grid;gap:18px;grid-template-columns:1.8fr 1fr}
+fieldset{border:none;margin:0;padding:0;min-width:0}label{display:block;font-weight:bold;font-size:14px;margin:6px 0}
+input{display:block;min-width:0;width:100%;margin:4px 0 8px;padding:7px;font:inherit;border:1.5px solid;border-radius:6px}
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.ctrl input{min-width:98px;flex:1;accent-color:#2b2521}
+.status{font-weight:bold;min-height:30px;margin:10px 0}
+.card{min-width:0}button{font-size:14px}input[type=file]{font-size:12px}
+@media(max-width:770px){.pair,.work{grid-template-columns:1fr}}
+</style></head>
+<body><main><header><strong>枝鸥动效　／　练习</strong><nav><a href="../examples/试跑.html">看灰块原型</a><a href="README.md">练习说明</a></nav></header>
+<h1>换个题目，谁来接过主画面？</h1>
+<div class="note"><b>先说结论　</b>把开始演示的那句话找出来。口播窗口让到角落，重点从人转到你要展示的内容。</div>
+<section class="pair">
+<figure class="card"><figcaption><span class="pill">换题前</span>　收拾书桌</figcaption><canvas id="before" width="960" height="540"></canvas><button id="load0">试用书桌题</button></figure>
+<figure class="card"><figcaption><span class="pill green">换题后</span>　整理行李</figcaption><canvas id="after" width="960" height="540"></canvas><button id="load1">试用行李题</button></figure>
+</section>
+<h2><span class="num">01</span>写你的那一句</h2>
+<div class="work">
+<div class="card"><canvas id="stage" width="960" height="540" aria-label="当前练习动画"></canvas>
+<div class="ctrl"><button id="play">播放</button><input id="seek" type="range" min="0" max="6" step="0.01" value="0" aria-label="调整进度"><output id="clock"></output></div>
+<div class="ctrl"><button id="export">导出 6 秒视频</button><button id="shot">保存当前帧</button></div>
+<div id="result" role="status" class="status"></div>
+<small>保留改好的文字和图片，请在这里导出无声视频，期间将页面保持在前台。命令行不读取本页的修改。</small></div>
+<div class="card"><fieldset id="editor">
+<label>开场标题<input id="title" maxlength="12"></label>
+<label>演示区标题<input id="label" maxlength="10"></label>
+<label>三项内容，用中文逗号分开<input id="items" maxlength="26"></label>
+<label>开始切换的秒数<input id="at" type="number" min="1" max="4" step=".1"></label>
+<label>替换三项内容的自有图片<input id="pic" type="file" accept="image/png,image/jpeg"></label>
+<button id="clear">恢复文字示意</button>
+</fieldset></div></div>
+<h2><span class="num">02</span>新题目讲清楚了吗？</h2>
+<div class="grid"><section class="card"><h3>看完成的画面</h3>开场和演示内容都变了。切换时间和自己的口令一致，人物窗没有挡住要看的东西。</section>
+<section class="card"><h3>再做一个决定</h3>如果观众需要看细节，用有权分享的清晰截图替换三项文字，然后自己检查隐私。</section></div>
+<footer>预览修改只在当前页面生效。要长期保留，按<a href="README.md">说明</a>在自己的副本里改默认值。</footer></main>
+<script src="../engine/koubo-to-corner/motion.js"></script>
+<script src="../engine/split-stage.js"></script>
+<script src="topics.js"></script><script src="practice.js"></script>
+</body></html>

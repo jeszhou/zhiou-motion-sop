@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>排片表舞台</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--font)}
+body *{position:absolute}
+.box{overflow:hidden;background:var(--card);border-radius:20px;box-shadow:0 0 0 2px var(--line)}
+.box img{width:100%;height:100%;object-fit:contain}
+#head{overflow:hidden;background:#d9dbdf;z-index:3}
+#head img{width:100%;height:100%;object-fit:cover}
+#head svg{left:50%;bottom:0;height:86%;transform:translateX(-50%)}
+.title{left:80px;top:56px;width:1760px;height:96px;font-size:64px;line-height:96px;font-weight:700;white-space:nowrap;overflow:hidden}
+.full .title{left:96px;top:84px;width:auto;max-width:1728px;padding:0 36px;background:var(--ink);color:var(--card);border-radius:16px;z-index:4}
+.full{z-index:4}
+.title i{position:static;display:inline-block;width:14px;height:52px;margin-right:24px;vertical-align:-6px;background:var(--accent);border-radius:4px}
+.point{left:80px;width:422px;font-size:34px;line-height:46px;max-height:92px;overflow:hidden;padding-left:26px;border-left:6px solid var(--accent)}
+.note{height:64px;font-size:36px;line-height:64px;text-align:center;font-weight:600;white-space:nowrap;overflow:hidden}
+.scene{inset:0}
+#cap{z-index:9;left:50%;bottom:34px;transform:translateX(-50%);width:max-content;max-width:1560px;padding:8px 30px;font-size:44px;line-height:58px;text-align:center;border-radius:14px;background:var(--capbg);color:var(--capink)}
+</style></head><body>
+<div id="head"></div><div id="cap"></div>
+<script src="film.js"></script>
+</body></html>

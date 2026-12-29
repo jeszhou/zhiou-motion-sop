@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>口播怎样变成一段动画 · 案例</title>
+<link rel="stylesheet" href="../guide/paper.css"><style>
+table{width:100%;border-collapse:collapse;background:white;font-size:15px}td,th{text-align:left;padding:12px 10px;border-bottom:1px solid #d8cdbc;vertical-align:top}th{background:var(--soft)}td:first-child{min-width:8em;font-variant-numeric:tabular-nums}
+.sketch{display:flex;gap:6px;align-items:center;justify-content:center;margin:10px 0;padding:12px 4px;background:#f6f3ef;min-height:117px;border-radius:8px}
+.tile{padding:5px;border:2px solid var(--ink);background:white;line-height:1.4;text-align:center;border-radius:6px;font-size:14px;font-weight:600}
+.chart{--label:4rem;margin-right:14px}
+.bar{height:64px;display:grid;grid-template-columns:var(--label) minmax(0,1fr);align-items:center}
+.track{background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#a79c93 25%);border-inline:1px solid;position:relative;height:44px}
+.fill{position:absolute;top:5px;height:34px;border:2px solid;background:#f2bfa8;font-weight:bold;text-align:center;font-size:14px;line-height:29px}
+.timeline{position:relative;height:23px;margin:12px 1px 0 calc(var(--label) + 1px);font-size:14px;font-variant-numeric:tabular-nums}
+.timeline span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.cell{border-left:4px solid var(--accent);margin:12px 0;padding-left:12px}
+@media(max-width:680px){thead{display:none}tr{display:block;border-bottom:2px solid}td{display:block;border:none;padding:4px 6px}td:first-child{font-weight:bold;color:#9a492c}td:last-child{color:#57514d}.tile{font-size:12px}.chart{--label:3.5rem}.bar{font-size:13px}.fill{font-size:11px}.sketch{gap:3px}}</style></head>
+<body><main><header><strong>枝鸥动效　／　案例</strong><nav><a href="../guide/流程图.html">总流程</a><a href="画面字幕节选.srt">画面字幕节选</a><a href="../exercise/换题.html">换题练习</a></nav></header>
+<h1>五个流程，怎样让人看清？</h1>
+<div class="note"><b>先说结论　</b>一句话念完五个名字，观众还要找五次画面里的主角。改版把五栏排好，让它们<mark>在原地逐个展开</mark>。下面用这一段走完一次制作和复盘。</div>
+<p><span class="pill orange">事后整理</span> <span class="pill green">附动画源码</span> 这是正片里的一段，从第 56 秒算起。动作、镜头和字幕时间照正片，人物、往期作品和指针换成了占位图形。无声。</p>
+<video controls muted playsinline preload="metadata" src="流程图动画/流程图动画.mp4" style="width:100%;border:3px solid var(--ink);border-radius:10px;display:block"></video>
+<p><a href="流程图动画/流程图动画.html">打开会动的网页</a>，空格暂停，拖下面的条看任意一刻。视频比下面表里的时间早 0.13 秒开始，对照时加上 0.13。</p>
+<h2><span class="num">01</span>定方向　找出观众要理解的关系</h2>
+<div class="card"><h3>画面字幕节选</h3>
+<p>「它是由两部分组成的」「一份说明书和五个流程」「分别是定方向、定画面」「做动效、审核，以及复盘和沉淀」「那这五个流程是一套循环机制」「也是一个可以产生复利的工程」</p>
+<p><a href="画面字幕节选.srt">九条画面字幕节选</a>按显示时间排列，片段起点记为 0 秒。首尾两条跨出片段，保留整条文字帮助理解，只把显示时间裁到 16 秒以内。显示时刻与实际发声有出入，未按原声校字，不能据此判断剪切点落在哪个字上。</p>
+<p><b>先定三件事</b>　说清两部分的区别，让人跟上五步的顺序，再看出为什么下一次做会更容易。</p></div>
+<h2><span class="num">02</span>定画面　把这张开拍单填实</h2>
+<div class="card"><p>横版，片段内 0 至 16 秒。以文件夹里的纸接住上一个画面，轮到流程时让说明书退到画外。只用自制示意图。声音可由练习者自录，不配乐也能练。</p>
+<table><thead><tr><th>字幕显示（秒）</th><th>这句话要听懂什么</th><th>怎么演，为什么</th></tr></thead><tbody>
+<tr><td>0 至 0.797</td><td>一直在迭代</td><td>保留上句的文件夹，指针去拿纸，给观众一个跟随的对象。</td></tr>
+<tr><td>0.797 至 2.337</td><td>框架有两个部分</td><td>一张纸铺开，两侧分离，让观众看出它们原来属于同一个整体。</td></tr>
+<tr><td>2.337 至 4.020</td><td>说明书管全局，五个流程负责执行</td><td>先突出一本说明书，再让五栏站好。说明书说完就离场。</td></tr>
+<tr><td>4.020 至 5.840</td><td>先定方向，再定画面</td><td>第一栏、第二栏就地拉开。第一栏留在旁边，观众能比较两步。</td></tr>
+<tr><td>5.877 至 8.597</td><td>做动效、审核、复盘和沉淀</td><td>依次展开后三栏，镜头跟着向右。放大镜指审核，星标记下值得留的东西。</td></tr>
+<tr><td>8.637 至 10.697</td><td>最后一步会影响第一步</td><td>缩回总览，从末栏连回首栏。方向比装饰更重要。</td></tr>
+<tr><td>10.717 至 12.657</td><td>这套循环可以反复使用</td><td>横排变成环，沿用同五张卡。中间出现第一份成果。</td></tr>
+<tr><td>12.697 至 14.177</td><td>每一期都会留下东西</td><td>环里逐张加作品卡，让人看出数量在积累。</td></tr>
+<tr><td>14.177 至 16.7</td><td>积累的素材成为以后能用的资产</td><td>卡片排成逐级增高的底座。最后一张由指针亲手放上去，把目光留在最高处。</td></tr>
+</tbody></table></div>
+<h2><span class="num">03</span>做动效　四个关键画面先排顺</h2>
+<div class="grid">
+<section class="card"><h3>纸张拆成两部分</h3><div class="sketch"><b class="tile">说明书</b><strong>＋</strong><b class="tile">① ② ③ ④ ⑤</b></div>说明书和五步要分开数。</section>
+<section class="card"><h3>让位给正在讲的步骤</h3><div class="sketch" style="align-items:flex-start"><span class="tile">①<br>方向<br>·<br>·</span><span class="tile" style="background:#FFD84D">②<br>画面<br>·<br>·</span><span class="tile">③</span><span class="tile">④</span><span class="tile">⑤</span></div>观众仍然看得见上一栏。</section>
+<section class="card"><h3>让末尾重新接上开头</h3><div class="sketch"><b class="tile">① → ② → ③ → ④ → ⑤<br><span style="color:#6842a3">↑ ━━━━━━━━ ┛</span></b></div>顺序没有变，新增的是反馈。</section>
+<section class="card"><h3>成果成为下一期的基础</h3><div class="sketch" style="align-items:flex-end"><b class="tile">作品</b><b class="tile">作品<br>作品</b><b class="tile">作品<br>作品<br>作品</b></div>编号占位即可表达积累。</section></div>
+<p>读源码时可以按动作找位置。纸张交接看 <b>paper</b>，五栏时间看 <b>OPEN</b> 和 <b>fl</b>，回连看 <b>lineP</b>，成环看 <b>ringIn</b>，作品落位看 <b>film</b>，字幕看 <b>SUB</b>。想换成自己的内容，从 <b>card</b> 和「换成你自己的，改这里」那一块下手。</p>
+<h2><span class="num">04</span>审核　「定画面」多了多少时间？</h2>
+<div class="card"><h3>第二栏的展开时间（秒）</h3>
+<div class="chart">
+<div class="timeline"><span style="left:0%">4.8</span><span style="left:25%">5.1</span><span style="left:50%">5.4</span><span style="left:75%">5.7</span><span style="left:100%">6.0</span></div>
+<div class="bar">调整前<div class="track"><span class="fill" style="left:40%;width:33.333%">0.40 秒</span></div></div>
+<div class="bar">调整后<div class="track"><span class="fill" style="left:10%;width:51.667%;background:#FFD84D">0.62 秒</span></div></div></div>
+<p>原来从 5.28 秒展开到 5.68 秒。调整后从 4.92 秒展开到 5.54 秒。<mark>开始提前 0.36 秒，展开多用 0.22 秒。</mark>这句字幕起止仍是 4.020 至 5.840 秒。</p>
+<p>按五栏的顺序，调整前展开分别用 0.44、0.40、0.40、0.36、0.38 秒，调整后都用 0.62 秒。以上是两版动作表和字幕表的对照。调整前的小样也做过修改。没有用音频比对来判断原声是否变化。</p></div>
+<h2><span class="num">05</span>复盘和沉淀　留下能再用的判断</h2>
+<div class="grid"><section class="card"><h3>做完的</h3><p>录制前已有依次亮起、回环和堆叠的构想。制作小样后，五步展示需要再慢一点。修改时减少换位，延长展开，并让前面的卡片留下。</p><p>下次再遇到连续列举，先检查视线要追几次，再决定调整时间还是调整位置。</p></section>
+<section class="card"><h3>等你试的</h3><p>先把 11 张占位卡换成你自己的作品，再改一次五栏的展开时间，看看快了慢了各是什么感觉。最后换成你自己的流程。</p><a href="制作与配音.md">怎样改、渲染和配音</a></section></div>
+<footer><a href="../guide/逐字稿.md">读本期视频的逐字稿</a>　·　<a href="../templates/开拍单.md">拿一张空白开拍单</a>　·　<a href="../CREDITS.md">参考来源</a></footer></main>
+
+</body></html>
